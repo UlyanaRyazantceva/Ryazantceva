@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Мои заявления{% endblock %}
+{% block content %}
+<div class="header">
+    <a href="{% url "createApp" %}" class="url">Оформить заявление</a>
+    <a href="{% url "logout" %}" class="url">Выйти</a>
+</div>
+
+<div class="container">
+    {% for app in apps %}
+        <div class="app-card">
+            <h3>Ваше заявление №{{app.id}}</h3>
+            <p><strong>Описание: </strong>{{app.description}}</p>
+            <p><strong>Номер: </strong>{{app.number}}</p>
+            <p><strong>Статус: </strong>{{app.status}}</p>
+            {% if app.status == 'Новое' %}
+                <p><strong>Заявление на рассмотрении у администратора</strong></p>
+            {% endif %}
+        </div>
+    {%empty%}
+        <p>У вас пока нет заявлений</p>
+    {% endfor %}
+</div>
+{% endblock %}
